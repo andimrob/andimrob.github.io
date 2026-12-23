@@ -6,11 +6,13 @@ import { Sidebar } from "./components/Sidebar";
 import { Writing } from "./components/Writing";
 import { SECTIONS } from "./content";
 import { useActiveSection } from "./hooks/useActiveSection";
+import { useScrollToHash } from "./hooks/useScrollToHash";
 
 const SECTION_IDS = SECTIONS.map((section) => section.id);
 
 export function App() {
   const active = useActiveSection(SECTION_IDS);
+  useScrollToHash();
 
   return (
     <>
