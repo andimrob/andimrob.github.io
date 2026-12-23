@@ -1,1 +1,120 @@
 @import "@robertblakey/shared/styles.css";
+
+@layer components {
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    transition: transform 0.35s var(--ease-soft);
+  }
+
+  .top-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(var(--color-bg) 55%, rgb(31 17 24 / 0));
+  }
+
+  .top-bar-away {
+    transform: translateY(-110%);
+  }
+
+  .top-bar:focus-within {
+    transform: none;
+  }
+
+  .tag-small {
+    flex: none;
+    width: 64px;
+    transform: rotate(-2.5deg);
+    filter: none;
+  }
+
+  .post {
+    max-width: calc(660px + 40px);
+    margin: auto;
+    padding: clamp(28px, 7vh, 80px) 20px 40px;
+    font-size: 17.5px;
+    line-height: 1.72;
+    color: var(--color-prose);
+
+    @variant md {
+      font-size: 18.5px;
+    }
+  }
+
+  .post h1 {
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.04;
+  }
+
+  .post-dek {
+    margin-top: 18px;
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--color-soft);
+    text-wrap: pretty;
+  }
+
+  .post-body h2 {
+    margin: 52px 0 14px;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.018em;
+  }
+
+  .post-body h3 {
+    margin: 36px 0 10px;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .post-body p + p {
+    margin-top: 22px;
+  }
+
+  .post-body a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-coral);
+    text-underline-offset: 4px;
+  }
+
+  .post-body :is(ul, ol) {
+    margin: 22px 0;
+    padding-left: 1.4em;
+  }
+
+  .post-body ul {
+    list-style: disc;
+  }
+
+  .post-body ol {
+    list-style: decimal;
+  }
+
+  .post-body blockquote {
+    margin: 26px 0;
+    padding-left: 20px;
+    border-left: 3px solid var(--color-wine);
+    color: var(--color-soft);
+  }
+
+  .post-body pre {
+    margin: 26px 0;
+    padding: 20px;
+    overflow-x: auto;
+    border-radius: 10px;
+    background: var(--color-deep);
+    font: 400 14.5px/1.65 var(--font-mono);
+    color: #cdd6f4;
+  }
+
+  .post-body :not(pre) > code {
+    font: 400 0.88em var(--font-mono);
+    color: var(--color-paper);
+    overflow-wrap: anywhere;
+  }
+}

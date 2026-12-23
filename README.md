@@ -19,6 +19,25 @@ This is a pnpm workspace with three packages:
 [`scripts/assemble.mjs`](scripts/assemble.mjs) merges them into one site in
 `public/`. One workflow deploys `public/` to GitHub Pages.
 
+## Writing a post
+
+Add a Markdown file to [`packages/blog/posts`](packages/blog/posts). The file
+name is the address: `my-post.md` is served at `/blog/my-post/`.
+
+```markdown
+---
+title: My post
+summary: One or two sentences for the list and the search snippet.
+date: 2026-12-23
+---
+
+The post, in Markdown.
+```
+
+`date` is optional (`YYYY-MM-DD`); posts without one sort last. Add
+`sample: true` to mark a placeholder. The build prerenders every post to its
+own HTML file, and the home page lists the three newest.
+
 ## Prerequisites
 
 - Node.js 22+
