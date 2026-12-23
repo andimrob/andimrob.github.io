@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { App } from "./App";
 
 describe("portfolio App", () => {
@@ -31,5 +31,13 @@ describe("portfolio App", () => {
     expect(screen.getByRole("contentinfo")).toHaveTextContent(
       `© ${new Date().getFullYear()} Robert Blakey`,
     );
+  });
+
+  it("turns on the X-ray when X is pressed", async () => {
+    render(<App />);
+    fireEvent.keyDown(window, { key: "x" });
+    expect(
+      await screen.findByRole("button", { name: "Turn off X-ray" }),
+    ).toBeInTheDocument();
   });
 });

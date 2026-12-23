@@ -1,4 +1,4 @@
-import { SITE } from "@robertblakey/shared";
+import { SITE, XRayButton } from "@robertblakey/shared";
 import type { Post } from "../posts";
 import { PostMeta } from "./PostMeta";
 import { TopBar } from "./TopBar";
@@ -28,6 +28,7 @@ export function PostPage({ post }: { post: Post }) {
           >
             <span className="mk">More writing</span>
           </a>
+          <XRayButton />
         </div>
       </footer>
     </>
