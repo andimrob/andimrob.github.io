@@ -6,7 +6,7 @@ import eslintConfigPrettier from "eslint-config-prettier";
 import globals from "globals";
 
 export default tseslint.config(
-  { ignores: ["public/", "**/dist/", "**/node_modules/"] },
+  { ignores: ["public/", "**/dist/", "**/node_modules/", ".scratch/"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
