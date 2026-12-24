@@ -25,7 +25,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["scripts/**", "**/*.config.{js,ts}", "packages/*/scripts/**"],
+    files: ["scripts/**", "**/*.config.{js,ts}", "blog/scripts/**"],
     languageOptions: { globals: globals.node },
   },
   eslintConfigPrettier,

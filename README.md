@@ -9,11 +9,11 @@ blog, built with React, TypeScript, Tailwind CSS and Vite.
 
 This is a pnpm workspace with three packages:
 
-| Package                                    | Serves   | Contents                                                 |
-| ------------------------------------------ | -------- | -------------------------------------------------------- |
-| [`packages/portfolio`](packages/portfolio) | `/`      | The home page                                            |
-| [`packages/blog`](packages/blog)           | `/blog/` | The blog                                                 |
-| [`packages/shared`](packages/shared)       | —        | Design tokens, base styles and components both pages use |
+| Package                  | Serves   | Contents                                                 |
+| ------------------------ | -------- | -------------------------------------------------------- |
+| [`portfolio`](portfolio) | `/`      | The home page                                            |
+| [`blog`](blog)           | `/blog/` | The blog                                                 |
+| [`shared`](shared)       | —        | Design tokens, base styles and components both pages use |
 
 `pnpm build` builds each page into its own `dist/`, then
 [`scripts/assemble.mjs`](scripts/assemble.mjs) merges them into one site in
@@ -21,7 +21,7 @@ This is a pnpm workspace with three packages:
 
 ## Writing a post
 
-Add a Markdown file to [`packages/blog/posts`](packages/blog/posts). The file
+Add a Markdown file to [`blog/posts`](blog/posts). The file
 name is the address: `my-post.md` is served at `/blog/my-post/`.
 
 ```markdown
