@@ -52,9 +52,13 @@ package. Rerun it whenever something is missing. In a script or a cloud session,
 use `mise bootstrap --yes`.
 
 CI reads the same two versions: Node.js from [`.node-version`](.node-version),
-and pnpm from `packageManager` in [`package.json`](package.json). When versions
-are picked, releases less than 24 hours old are skipped, against supply chain
-attacks.
+and pnpm from `packageManager` in [`package.json`](package.json).
+
+Package releases less than 24 hours old are refused, against supply chain
+attacks, even when they are already in the lockfile. mise skips tool releases
+that new too. After a change to the dependencies, for example when you pull,
+rerun `mise bootstrap` or `pnpm install`: the other pnpm commands stop with an
+error until you do.
 
 The commands below need mise activated in your shell. Without that, put
 `mise exec --` in front of them.
