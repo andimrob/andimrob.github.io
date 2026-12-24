@@ -38,10 +38,26 @@ The post, in Markdown.
 `sample: true` to mark a placeholder. The build prerenders every post to its
 own HTML file, and the home page lists the three newest.
 
-## Prerequisites
+## Setup
 
-- Node.js 22+
-- pnpm (the version is pinned in `package.json`; `corepack enable` picks it up)
+With [mise](https://mise.jdx.dev/getting-started.html) installed, run this in
+the repository:
+
+```sh
+mise bootstrap
+```
+
+It trusts this repository's mise config, then installs Node.js, pnpm and every
+package. Rerun it whenever something is missing. In a script or a cloud session,
+use `mise bootstrap --yes`.
+
+CI reads the same two versions: Node.js from [`.node-version`](.node-version),
+and pnpm from `packageManager` in [`package.json`](package.json). When versions
+are picked, releases less than 24 hours old are skipped, against supply chain
+attacks.
+
+The commands below need mise activated in your shell. Without that, put
+`mise exec --` in front of them.
 
 ## Commands
 
