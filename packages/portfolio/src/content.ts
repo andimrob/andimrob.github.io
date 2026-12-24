@@ -93,20 +93,3 @@ export const SAMPLE_PROJECTS = [
     summary: "An open-source CLI tool that improves developer workflows.",
   },
 ];
-
-export const SAMPLE_POSTS = [
-  {
-    title: "How the X-ray lens works",
-    summary:
-      "Press X anywhere on this site and you can see the code it's made of.",
-  },
-  {
-    title: "Test-Driven Development in Practice",
-    summary:
-      "What adopting TDD across several projects changes about writing software.",
-  },
-  {
-    title: "From Ruby to Go",
-    summary: "The trade-offs of rewriting performance-critical services.",
-  },
-];

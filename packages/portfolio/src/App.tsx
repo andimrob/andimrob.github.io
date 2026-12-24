@@ -1,4 +1,4 @@
-import { CursorGlow, SITE } from "@robertblakey/shared";
+import { CursorGlow, SITE, XRayProvider } from "@robertblakey/shared";
 import { About } from "./components/About";
 import { Experience } from "./components/Experience";
 import { Projects } from "./components/Projects";
@@ -15,7 +15,7 @@ export function App() {
   useScrollToHash();
 
   return (
-    <>
+    <XRayProvider>
       <CursorGlow />
       <div className="home" id="top">
         <a className="skip-link" href="#about">
@@ -32,6 +32,6 @@ export function App() {
           </footer>
         </main>
       </div>
-    </>
+    </XRayProvider>
   );
 }

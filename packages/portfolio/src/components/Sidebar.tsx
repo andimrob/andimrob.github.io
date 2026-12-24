@@ -1,4 +1,4 @@
-import { NameTag, SITE } from "@robertblakey/shared";
+import { NameTag, SITE, XRayButton } from "@robertblakey/shared";
 import { SECTIONS, SOCIAL_LINKS, type SectionId } from "../content";
 import { useTilt } from "../hooks/useTilt";
 import { SocialIcon } from "./SocialIcon";
@@ -44,6 +44,7 @@ export function Sidebar({ active }: { active: SectionId }) {
               </li>
             ))}
           </ul>
+          <XRayButton />
         </div>
       </div>
       <nav className="jump" aria-label="Sections">

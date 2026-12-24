@@ -55,4 +55,11 @@ describe("Sidebar", () => {
       screen.getByRole("link", { name: "Robert Blakey, home" }),
     ).toHaveAttribute("href", "#top");
   });
+
+  it("offers the X-ray, with a button for touch screens", () => {
+    render(<Sidebar active="about" />);
+    expect(
+      screen.getByRole("button", { name: /x-ray this page/i }),
+    ).toHaveAttribute("aria-pressed", "false");
+  });
 });

@@ -1,24 +1,21 @@
-import { CursorGlow, NameTag, SITE } from "@robertblakey/shared";
+import { CursorGlow, XRayProvider } from "@robertblakey/shared";
+import { BlogIndex } from "./components/BlogIndex";
+import { NotFound } from "./components/NotFound";
+import { PostPage } from "./components/PostPage";
+import { POSTS } from "./posts";
+import { pageFor } from "./routes";
 
-export function App() {
+export function App({ pathname }: { pathname: string }) {
+  const page = pageFor(pathname, POSTS);
+
   return (
-    <>
+    <XRayProvider>
       <CursorGlow dim />
-      <header className="relative z-10 mx-auto flex max-w-310 items-center px-5 py-3.5 md:px-16">
-        <a
-          className="flex min-h-11 items-center gap-3.5 font-medium text-soft hover:text-paper"
-          href="/"
-        >
-          <NameTag
-            animate={false}
-            className="w-16 flex-none -rotate-[2.5deg] filter-none"
-          />
-          <span className="mk">{SITE.name}</span>
-        </a>
-      </header>
-      <main className="relative z-10 mx-auto max-w-175 px-5 py-16">
-        <h1 className="text-5xl font-bold tracking-tight">Writing</h1>
-      </main>
-    </>
+      <div className="relative z-10">
+        {page.kind === "index" && <BlogIndex posts={POSTS} />}
+        {page.kind === "post" && <PostPage post={page.post} />}
+        {page.kind === "missing" && <NotFound />}
+      </div>
+    </XRayProvider>
   );
 }
