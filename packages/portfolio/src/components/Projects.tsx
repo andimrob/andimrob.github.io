@@ -1,4 +1,9 @@
-import { SampleBadge, SITE } from "@robertblakey/shared";
+import {
+  LensFigure,
+  SampleBadge,
+  SITE,
+  XRayButton,
+} from "@robertblakey/shared";
 import { SAMPLE_PROJECTS } from "../content";
 import { Section } from "./Section";
 
@@ -7,7 +12,8 @@ const titleClass = "text-[23px] leading-tight font-bold tracking-[-0.01em]";
 export function Projects() {
   return (
     <Section id="projects" title="Projects">
-      <article className="lit pt-6.5 pb-7.5">
+      <article className="pt-1.5 pb-7.5">
+        <LensFigure className="mb-6" />
         <h3 className={titleClass}>This site</h3>
         <p className="mt-2 max-w-[62ch]">
           Personal portfolio built with React, TypeScript, and Tailwind CSS,
@@ -22,6 +28,9 @@ export function Projects() {
           >
             <span className="mk">See the code</span>
           </a>
+          <XRayButton className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-paper">
+            <span className="mk">Try the X-ray</span>
+          </XRayButton>
         </div>
       </article>
       <div className="grid gap-x-8 md:grid-cols-2">

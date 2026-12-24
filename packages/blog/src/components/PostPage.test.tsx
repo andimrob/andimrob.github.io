@@ -58,4 +58,11 @@ describe("PostPage", () => {
     render(<PostPage post={post("")} />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
+
+  it("offers the X-ray at the end of the post", () => {
+    render(<PostPage post={post("")} />);
+    expect(
+      screen.getByRole("button", { name: /x-ray this page/i }),
+    ).toBeInTheDocument();
+  });
 });

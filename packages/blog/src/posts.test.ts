@@ -43,6 +43,26 @@ describe("parsePost", () => {
   });
 });
 
+describe("code blocks", () => {
+  it("colors code with the X-ray palette", () => {
+    const post = parsePost(
+      "../posts/a.md",
+      source("title: A\nsummary: B", "```js\nconst a = 1;\n```"),
+    );
+    expect(post.html).toMatch(
+      /<pre tabindex="0"><code><span style="color:#[0-9a-f]+">const<\/span>/,
+    );
+  });
+
+  it("escapes HTML inside code", () => {
+    const post = parsePost(
+      "../posts/a.md",
+      source("title: A\nsummary: B", "```\n<script>\n```"),
+    );
+    expect(post.html).toContain("&lt;script&gt;");
+  });
+});
+
 describe("readingMinutes", () => {
   it("counts about 220 words a minute", () => {
     expect(readingMinutes(Array(660).fill("word").join(" "))).toBe(3);

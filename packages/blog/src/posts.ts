@@ -1,9 +1,16 @@
-import { marked } from "marked";
-import { SITE } from "@robertblakey/shared";
+import { Marked } from "marked";
+import { highlight, SITE } from "@robertblakey/shared";
 import { parseFrontmatter } from "./frontmatter";
 
 const WORDS_PER_MINUTE = 220;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+const markdown = new Marked({
+  renderer: {
+    code: ({ text }) =>
+      `<pre tabindex="0"><code>${highlight(text)}</code></pre>\n`,
+  },
+});
 
 export interface Post {
   slug: string;
@@ -41,7 +48,7 @@ export function parsePost(file: string, source: string): Post {
     throw new Error(`${file} has a date that is not YYYY-MM-DD`);
   }
 
-  const html = marked.parse(body, { async: false });
+  const html = markdown.parse(body, { async: false });
   return {
     slug,
     path: `${SITE.blogPath}${slug}/`,

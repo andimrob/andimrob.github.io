@@ -14,4 +14,12 @@ describe("Projects", () => {
     render(<Projects />);
     expect(screen.getAllByText("Sample")).toHaveLength(2);
   });
+
+  it("shows the lens on this site and lets visitors try the X-ray", () => {
+    render(<Projects />);
+    expect(screen.getByRole("img", { name: /lens/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Try the X-ray" }),
+    ).toBeInTheDocument();
+  });
 });
