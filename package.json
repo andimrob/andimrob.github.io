@@ -7,14 +7,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter \"./packages/*\" dev",
-    "build": "pnpm --filter \"./packages/*\" build && node scripts/assemble.mjs",
+    "dev": "pnpm --parallel --filter \"@robertblakey/*\" dev",
+    "build": "pnpm --filter \"@robertblakey/*\" build && node scripts/assemble.mjs",
     "preview": "vite preview --outDir public",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "pnpm --filter \"./packages/*\" typecheck",
+    "typecheck": "pnpm --filter \"@robertblakey/*\" typecheck",
     "test": "vitest run",
     "test:watch": "vitest"
   },

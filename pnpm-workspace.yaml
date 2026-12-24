@@ -1,5 +1,7 @@
 packages:
-  - packages/*
+  - portfolio
+  - blog
+  - shared
 
 # Minutes. Refuse package releases less than a day old, against supply chain
 # attacks. pnpm 11 checks the lockfile too, not only new picks. mise.toml has

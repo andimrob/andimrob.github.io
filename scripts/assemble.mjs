@@ -19,8 +19,8 @@ if (runAsScript) {
   const root = resolve(fileURLToPath(import.meta.url), "../..");
   const out = join(root, "public");
   assemble({
-    portfolio: join(root, "packages/portfolio/dist"),
-    blog: join(root, "packages/blog/dist"),
+    portfolio: join(root, "portfolio/dist"),
+    blog: join(root, "blog/dist"),
     out,
   });
   console.log(`Assembled the site in ${out}`);
