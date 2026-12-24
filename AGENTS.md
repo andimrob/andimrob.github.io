@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 If Node.js, pnpm or a package is missing, run `mise bootstrap --yes`. It is safe
 to rerun.
