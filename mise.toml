@@ -1,0 +1,19 @@
+# `mise bootstrap` installs what the portfolio and the blog need to build.
+# It is safe to rerun.
+
+[settings]
+# Read Node's version from .node-version, which CI and Netlify read too.
+idiomatic_version_file_enable_tools = ["node"]
+
+# Skip tool releases less than a day old, against supply chain attacks.
+# pnpm-workspace.yaml has the same rule for packages.
+minimum_release_age = "24h"
+
+[tasks.bootstrap]
+description = "Install pnpm and the workspace's packages"
+env = { COREPACK_ENABLE_DOWNLOAD_PROMPT = "0" }
+run = [
+  # Corepack ships with Node and reads pnpm's version from package.json.
+  "corepack enable pnpm",
+  "pnpm install --frozen-lockfile",
+]

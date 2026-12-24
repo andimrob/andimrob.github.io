@@ -1,2 +1,6 @@
 packages:
   - packages/*
+
+# Minutes. Skip package releases less than a day old, against supply chain
+# attacks. mise.toml has the same rule for tools.
+minimumReleaseAge: 1440
