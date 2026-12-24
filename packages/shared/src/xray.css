@@ -1,0 +1,141 @@
+@layer components {
+  .xray-code {
+    margin: 0;
+    padding: 12px;
+    font: 400 13.5px/1.4 var(--font-mono);
+    font-variant-ligatures: none;
+    color: #cdd6f4;
+    background: #1e1e2e;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .xray {
+    --radius: 112px;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+
+    @variant md {
+      --radius: 140px;
+    }
+  }
+
+  .xray-film {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #1e1e2e;
+    clip-path: circle(var(--radius) at var(--x, 50vw) var(--y, 50vh));
+  }
+
+  .xray-film .xray-code {
+    min-height: 100%;
+  }
+
+  .xray-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(2 * var(--radius));
+    height: calc(2 * var(--radius));
+    margin: calc(-1 * var(--radius)) 0 0 calc(-1 * var(--radius));
+    transform: translate(var(--x, 50vw), var(--y, 50vh));
+    border-radius: 50%;
+    border: 2px solid rgb(180 190 254 / 0.75);
+    box-shadow: 0 0 28px 4px rgb(137 180 250 / 0.2);
+  }
+
+  .xray-off {
+    position: fixed;
+    z-index: 70;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 24px;
+    background: var(--color-paper);
+    color: var(--color-bg);
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+    cursor: pointer;
+  }
+
+  .xray-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--color-soft);
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .xray-button:hover {
+    color: var(--color-paper);
+  }
+
+  .touch-only {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .touch-only {
+      display: inline;
+    }
+
+    .pointer-only {
+      display: none;
+    }
+  }
+
+  .lens-figure {
+    --lens-radius: 74px;
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--color-wine);
+    touch-action: pan-y;
+    cursor: crosshair;
+
+    @variant md {
+      --lens-radius: 86px;
+      height: 280px;
+    }
+  }
+
+  .lens-figure .tag {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(300px, 78%);
+    transform: translate(-50%, -50%) rotate(-2.5deg);
+    view-transition-name: none;
+  }
+
+  .lens-figure-code {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: circle(
+      var(--lens-radius) at var(--lens-x, 70%) var(--lens-y, 56%)
+    );
+  }
+
+  .lens-figure-ring {
+    position: absolute;
+    left: var(--lens-x, 70%);
+    top: var(--lens-y, 56%);
+    width: calc(2 * var(--lens-radius));
+    height: calc(2 * var(--lens-radius));
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid #b4befe;
+    pointer-events: none;
+  }
+}
