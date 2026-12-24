@@ -1,0 +1,187 @@
+@import "@robertblakey/shared/styles.css";
+
+@layer base {
+  html {
+    scroll-padding-top: 72px;
+    @variant motion-safe {
+      scroll-behavior: smooth;
+    }
+    @variant lg {
+      scroll-padding-top: 24px;
+    }
+  }
+}
+
+@layer components {
+  .home {
+    --gutter: clamp(20px, 5vw, 64px);
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: auto;
+    padding: 0 var(--gutter);
+  }
+
+  .sidebar {
+    display: contents;
+  }
+
+  .sidebar-intro {
+    display: grid;
+    gap: 28px;
+    padding: 40px 0 12px;
+  }
+
+  .name-card {
+    display: block;
+    width: min(100%, 340px);
+    perspective: 900px;
+  }
+
+  .name-card .tag {
+    transform: rotate(-2.5deg) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.5s var(--ease-soft);
+  }
+
+  .name-card .tag::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 4.1% / 6.4%;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(
+      circle at var(--sheen-x, 50%) var(--sheen-y, 30%),
+      rgb(255 255 255 / 0.38),
+      transparent 55%
+    );
+  }
+
+  .name-card:hover .tag {
+    transition-duration: 0.12s;
+  }
+
+  .name-card:hover .tag::after {
+    opacity: 1;
+  }
+
+  .jump {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    background: rgb(31 17 24 / 0.94);
+  }
+
+  .jump ul {
+    display: flex;
+    justify-content: space-between;
+    max-width: 420px;
+  }
+
+  .jump a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--color-soft);
+    transition: color 0.2s;
+  }
+
+  .jump a:hover,
+  .jump [aria-current] {
+    color: var(--color-paper);
+  }
+
+  .section {
+    padding: 44px 0 36px;
+  }
+
+  @variant md {
+    .sidebar-intro {
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+      align-items: center;
+      gap: 20px 40px;
+      padding-top: 52px;
+    }
+
+    .sidebar-foot {
+      grid-column: 1 / -1;
+    }
+
+    .jump a {
+      font-size: 16px;
+    }
+  }
+
+  @variant lg {
+    .home {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 0 clamp(48px, 7vw, 104px);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      padding: clamp(28px, 7vh, 72px) 0 clamp(20px, 4vh, 40px);
+    }
+
+    .sidebar-intro {
+      display: contents;
+    }
+
+    .name-card {
+      flex: none;
+      width: min(100%, 340px, 42vh);
+    }
+
+    .sidebar-who {
+      margin-top: clamp(20px, 4.5vh, 40px);
+    }
+
+    .jump {
+      order: 2;
+      position: static;
+      margin: clamp(14px, 4vh, 40px) 0 0;
+      padding: 0;
+      background: none;
+    }
+
+    .jump ul {
+      display: grid;
+      justify-content: start;
+      max-width: none;
+    }
+
+    .jump a {
+      min-height: 44px;
+      font-size: 18px;
+    }
+
+    .sidebar-foot {
+      order: 3;
+      margin-top: auto;
+    }
+
+    .flow {
+      padding-top: clamp(0px, 3vh, 28px);
+    }
+
+    .section {
+      padding: 44px 0 52px;
+    }
+  }
+
+  @media (min-width: 60rem) and (max-height: 720px) {
+    .jump a {
+      min-height: 36px;
+    }
+  }
+}

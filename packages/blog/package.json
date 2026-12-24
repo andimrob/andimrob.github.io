@@ -1,0 +1,27 @@
+{
+  "name": "@robertblakey/blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@robertblakey/shared": "workspace:*",
+    "marked": "^18.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5"
+  },
+  "exports": {
+    "./posts": "./src/posts.ts"
+  }
+}

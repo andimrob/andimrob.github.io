@@ -59,7 +59,7 @@ typings/
 .vite/
 public
 tsconfig.tsbuildinfo
-storybook-static/
+
 
 # Mac files
 .DS_Store
@@ -76,3 +76,5 @@ _site
 .jekyll-cache
 .jekyll-metadata
 vendor
+dist
+dist-server
