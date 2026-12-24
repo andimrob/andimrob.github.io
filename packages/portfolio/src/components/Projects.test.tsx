@@ -6,7 +6,7 @@ describe("Projects", () => {
     render(<Projects />);
     expect(screen.getByRole("link", { name: "See the code" })).toHaveAttribute(
       "href",
-      "https://github.com/andimrob/andimrob.github.io",
+      "https://github.com/andimrob/robertblakey.com",
     );
   });
 
