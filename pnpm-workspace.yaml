@@ -1,6 +1,11 @@
 packages:
   - packages/*
 
-# Minutes. Skip package releases less than a day old, against supply chain
-# attacks. mise.toml has the same rule for tools.
+# Minutes. Refuse package releases less than a day old, against supply chain
+# attacks. pnpm 11 checks the lockfile too, not only new picks. mise.toml has
+# the same rule for tools.
 minimumReleaseAge: 1440
+
+# If that check fails the install, don't run scripts on what it left behind.
+# The default only warns and runs them anyway.
+verifyDepsBeforeRun: error
