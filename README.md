@@ -1,6 +1,6 @@
-# andimrob.github.io
+# robertblakey.com
 
-[![Deploy to GitHub Pages](https://github.com/andimrob/andimrob.github.io/actions/workflows/main.yml/badge.svg)](https://github.com/andimrob/andimrob.github.io/actions/workflows/main.yml)
+[![Deploy to GitHub Pages](https://github.com/andimrob/robertblakey.com/actions/workflows/main.yml/badge.svg)](https://github.com/andimrob/robertblakey.com/actions/workflows/main.yml)
 
 The source of [robertblakey.com](https://robertblakey.com): a portfolio and a
 blog, built with React, TypeScript, Tailwind CSS and Vite.
