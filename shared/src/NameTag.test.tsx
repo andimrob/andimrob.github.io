@@ -27,6 +27,16 @@ describe("NameTag", () => {
     );
   });
 
+  it("thickens the signature to look like marker", () => {
+    const { container } = render(<NameTag />);
+    const signature = container.querySelector(".tag-signature path");
+    expect(signature).toHaveAttribute("stroke-width", "6");
+    expect(signature).toHaveAttribute(
+      "stroke",
+      signature?.getAttribute("fill"),
+    );
+  });
+
   it("uses the approved red", () => {
     const { container } = render(<NameTag />);
     expect(container.querySelector('rect[fill="#c0392b"]')).not.toBeNull();

@@ -3,6 +3,8 @@ import { SIGNATURE_PATH } from "./signature";
 const TAG_RED = "#c0392b";
 const TAG_PAPER = "#f5f0eb";
 const SIGNATURE_INK = "#1a1a2e";
+// The font's pen line is thin, so a stroke thickens it to a marker's.
+const MARKER_WIDTH = 6;
 
 interface NameTagProps {
   animate?: boolean;
@@ -38,8 +40,11 @@ export function NameTag({ animate = true, className = "" }: NameTagProps) {
         className={`tag-signature ${animate ? "tag-signing" : ""}`}
       >
         <path
-          transform="translate(87 253) rotate(-2.5) scale(.0967)"
+          transform="translate(220 179) rotate(-2.5)"
           fill={SIGNATURE_INK}
+          stroke={SIGNATURE_INK}
+          strokeWidth={MARKER_WIDTH}
+          strokeLinejoin="round"
           d={SIGNATURE_PATH}
         />
       </svg>
